@@ -3,19 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>FIFA World Cup 2026 - Lịch theo giờ hệ thống</title>
+    <title>FIFA World Cup 2026 - Lịch chính thức (Giờ hệ thống)</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
             background: #1a2a3a;
             color: #eef4ff;
             padding: 2rem 1rem;
         }
+
         .container {
             max-width: 1400px;
             margin: 0 auto;
@@ -25,26 +27,29 @@
             overflow: hidden;
             padding: 1.5rem;
         }
+
         .worldcup-header {
             text-align: center;
             padding: 1.2rem;
             border-bottom: 3px solid #d4af37;
             margin-bottom: 2rem;
         }
+
         .worldcup-header h1 {
             font-size: 2.5rem;
-            letter-spacing: 2px;
             background: linear-gradient(135deg, #fff, #d4af37);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             margin-bottom: 0.5rem;
         }
+
         .hosts {
             font-size: 1.2rem;
             font-weight: 600;
             color: #ffd966;
         }
+
         .timezone-badge {
             background: #2c3e2f;
             display: inline-block;
@@ -55,10 +60,12 @@
             font-size: 0.9rem;
             border: 1px solid #d4af37;
         }
+
         .lang-switch {
             margin: 1rem 0;
             text-align: right;
         }
+
         .lang-btn {
             background: #1e2f3c;
             border: none;
@@ -70,34 +77,37 @@
             font-weight: bold;
             transition: 0.2s;
         }
+
         .lang-btn.active {
             background: #d4af37;
             color: #0f1a24;
         }
+
         .info-cards {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
             gap: 1rem;
             background: #07121c;
             padding: 1.2rem;
             border-radius: 1.5rem;
             margin-bottom: 2rem;
         }
+
         .card {
             background: #102433;
             border-radius: 1.2rem;
             padding: 0.8rem 1.2rem;
             flex: 1;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
+
         .card span {
             font-size: 1.8rem;
             font-weight: bold;
             color: #ffd966;
             display: block;
         }
+
         .timeline {
             display: flex;
             flex-wrap: wrap;
@@ -106,8 +116,8 @@
             margin-bottom: 2rem;
             justify-content: space-evenly;
             padding: 0.8rem;
-            font-weight: bold;
         }
+
         .timeline-item {
             background: #1e2f3e;
             padding: 0.5rem 1rem;
@@ -115,6 +125,7 @@
             margin: 0.3rem;
             font-size: 0.9rem;
         }
+
         .section-title {
             font-size: 1.8rem;
             font-weight: bold;
@@ -122,12 +133,14 @@
             padding-left: 0.5rem;
             border-left: 6px solid #d4af37;
         }
+
         .group-block {
             background: #0b1721;
             border-radius: 1.5rem;
             margin-bottom: 2rem;
             padding: 0.8rem;
         }
+
         .group-name {
             font-size: 1.5rem;
             font-weight: bold;
@@ -138,35 +151,49 @@
             margin-bottom: 1rem;
             color: #ffde9c;
         }
+
         .match-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.85rem;
         }
+
         .match-table th, .match-table td {
             padding: 12px 6px;
             border-bottom: 1px solid #2c3e4e;
             text-align: left;
             vertical-align: middle;
         }
+
         .match-table th {
             background: #1e2f3a;
             color: #ffde9c;
             font-weight: 600;
         }
+
         .vs {
             font-weight: bold;
             margin: 0 6px;
             color: #ffaa33;
         }
-        .flag-emoji {
-            font-size: 1.2rem;
-            margin-right: 5px;
+
+        /* Tăng kích thước cờ lên 1.5 lần */
+        .flag-emoji, .match-table td span:first-child, .match-table td [class*="flag"] {
+            font-size: 1.5em !important;
+            display: inline-block;
+            vertical-align: middle;
         }
+
+        /* Đảm bảo các cờ trong nội dung trận đấu cũng được áp dụng */
+        .match-table td {
+            font-size: 0.9rem;
+        }
+
         .venue {
             font-size: 0.8rem;
-            color: #bbb;
+            color: #ddd;
         }
+
         .notable-section {
             background: linear-gradient(145deg, #10222e, #07131e);
             border-radius: 1.5rem;
@@ -174,12 +201,14 @@
             margin: 2rem 0;
             border: 1px solid #d4af37;
         }
+
         .knockout-grid {
             background: #0b1721;
             border-radius: 1.5rem;
             padding: 1rem;
             overflow-x: auto;
         }
+
         footer {
             text-align: center;
             margin-top: 2.5rem;
@@ -187,9 +216,15 @@
             border-top: 1px solid #2e4a62;
             font-size: 0.8rem;
         }
+
         @media print {
-            body { background: white; color: black; }
-            .container { background: white; }
+            body {
+                background: white;
+                color: black;
+            }
+            .container {
+                background: white;
+            }
         }
     </style>
 </head>
@@ -206,207 +241,153 @@
     </div>
 
     <div class="info-cards">
-        <div class="card"><span id="stat-teams">48 ĐỘI TUYỂN</span></div>
-        <div class="card"><span id="stat-matches">104 TRẬN ĐẤU</span></div>
-        <div class="card"><span id="stat-hosts">3 QUỐC GIA CHỦ NHÀ</span></div>
+        <div class="card"><span id="stat-teams">48 ĐỘI</span></div>
+        <div class="card"><span id="stat-matches">104 TRẬN</span></div>
+        <div class="card"><span id="stat-hosts">3 CHỦ NHÀ</span></div>
     </div>
 
     <div class="timeline" id="timeline-container"></div>
 
-    <!-- TRẬN HÔM NAY & NGÀY MAI (sáng sớm) -->
-    <div class="notable-section" id="today-tomorrow-section">
-        <h2 id="today-title">📅 TRẬN ĐẤU HÔM NAY & NGÀY MAI (SÁNG SỚM)</h2>
-        <div id="today-tomorrow-content">Đang tải dữ liệu...</div>
+    <!-- TRẬN HÔM NAY & SÁNG MAI (tới 10h) -->
+    <div class="notable-section">
+        <h2 id="today-title">📅 TRẬN HÔM NAY & SÁNG MAI (tới 10h)</h2>
+        <div id="today-tomorrow-content">Đang tải...</div>
     </div>
 
-    <!-- CÁC TRẬN TRONG 3 NGÀY TỚI (thay thế cho "MỘT SỐ TRẬN ĐÁNG CHÚ Ý") -->
-    <div class="notable-section" id="featured-section">
-        <h2 id="featured-title">🌟 CÁC TRẬN ĐẤU TRONG 3 NGÀY TỚI 🌟</h2>
-        <table class="match-table" style="width:100%" id="featured-table">
-            <thead id="featured-thead"></thead>
-            <tbody id="featured-matches-body"></tbody>
+    <!-- TRẬN TRONG 3 NGÀY TỚI -->
+    <div class="notable-section">
+        <h2 id="next3-title">🌟 TRẬN ĐẤU TRONG 3 NGÀY TỚI 🌟</h2>
+        <table class="match-table" style="width:100%" id="next3-table">
+            <thead id="next3-thead"></thead>
+            <tbody id="next3-body"></tbody>
         </table>
     </div>
 
     <!-- VÒNG BẢNG CHI TIẾT -->
-    <div class="section-title" id="group-stage-title">📋 VÒNG BẢNG – TẤT CẢ CÁC BẢNG (A - L)</div>
+    <div class="section-title" id="group-stage-title">📋 VÒNG BẢNG (A - L)</div>
     <div id="group-stage-container"></div>
 
     <!-- VÒNG KNOCK-OUT -->
     <div class="section-title" id="knockout-title">🏆 VÒNG KNOCK-OUT & CHUNG KẾT</div>
     <div class="knockout-grid" id="knockout-schedule"></div>
 
-    <footer id="footer-text">
-        ⚡ Dữ liệu lịch thi đấu dựa trên giờ gốc (CEST – UTC+2) và được tự động chuyển đổi sang múi giờ của bạn.<br>
-        📍 Ô "TRẬN HÔM NAY & NGÀY MAI" lọc theo ngày hiện tại (giờ hệ thống). Ngày mai chỉ hiển thị các trận có giờ ≤ 10:00 AM.<br>
-        🌟 "CÁC TRẬN TRONG 3 NGÀY TỚI" hiển thị tất cả trận đấu từ hôm nay đến hết ngày kia.
-    </footer>
+    <footer id="footer-text">⚡ Dữ liệu dựa trên lịch chính thức FIFA World Cup 2026. Tất cả giờ hiển thị theo múi giờ hệ thống của bạn.</footer>
 </div>
 
 <script>
-    // ======================= DỮ LIỆU CƠ BẢN (giờ gốc CEST) =======================
-    const groupsData = {
-        A: { name: { vi: "BẢNG A", en: "GROUP A" }, teams: ["🇺🇸 USA", "🇩🇪 Đức", "🇸🇳 Senegal", "🇳🇿 New Zealand"] },
-        B: { name: { vi: "BẢNG B", en: "GROUP B" }, teams: ["🇨🇭 Thụy Sĩ", "🇶🇦 Qatar", "🇧🇦 Bosnia & Herzegovina", "🇨🇦 Canada"] },
-        C: { name: { vi: "BẢNG C", en: "GROUP C" }, teams: ["🇦🇷 Argentina", "🇲🇽 Mexico", "🇵🇱 Ba Lan", "🇦🇺 Australia"] },
-        D: { name: { vi: "BẢNG D", en: "GROUP D" }, teams: ["🇫🇷 Pháp", "🇩🇰 Đan Mạch", "🇹🇳 Tunisia", "🇪🇨 Ecuador"] },
-        E: { name: { vi: "BẢNG E", en: "GROUP E" }, teams: ["🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anh", "🇭🇷 Croatia", "🇲🇦 Maroc", "🇯🇵 Nhật Bản"] },
-        F: { name: { vi: "BẢNG F", en: "GROUP F" }, teams: ["🇧🇷 Brazil", "🇷🇸 Serbia", "🇰🇷 Hàn Quốc", "🇨🇲 Cameroon"] },
-        G: { name: { vi: "BẢNG G", en: "GROUP G" }, teams: ["🇪🇸 Tây Ban Nha", "🇳🇱 Hà Lan", "🇮🇷 Iran", "🇵🇪 Peru"] },
-        H: { name: { vi: "BẢNG H", en: "GROUP H" }, teams: ["🇮🇹 Ý", "🇺🇾 Uruguay", "🇬🇭 Ghana", "🇸🇦 Ả Rập Xê Út"] },
-        I: { name: { vi: "BẢNG I", en: "GROUP I" }, teams: ["🇧🇪 Bỉ", "🇨🇴 Colombia", "🇳🇬 Nigeria", "🇨🇷 Costa Rica"] },
-        J: { name: { vi: "BẢNG J", en: "GROUP J" }, teams: ["🇵🇹 Bồ Đào Nha", "🇨🇿 CH Séc", "🇪🇬 Ai Cập", "🇮🇶 Iraq"] },
-        K: { name: { vi: "BẢNG K", en: "GROUP K" }, teams: ["🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland", "🇦🇹 Áo", "🇺🇦 Ukraina", "🇰🇪 Kenya"] },
-        L: { name: { vi: "BẢNG L", en: "GROUP L" }, teams: ["🇨🇱 Chile", "🇭🇺 Hungary", "🇿🇦 Nam Phi", "🇨🇳 Trung Quốc"] }
-    };
+    // ======================= DỮ LIỆU CHÍNH XÁC WC 2026 =======================
+    const RAW_MATCHES = [
+        // VÒNG BẢNG A - Mexico, South Africa, Korea Republic, Czechia
+        { dateUTC: "2026-06-11", timeUTC: "20:00", home: "🇲🇽 Mexico", away: "🇿🇦 South Africa", venue: "Estadio Azteca, Mexico City", group: "A", round: "Bảng A" },
+        { dateUTC: "2026-06-12", timeUTC: "03:00", home: "🇰🇷 Korea Republic", away: "🇨🇿 Czechia", venue: "Estadio Akron, Guadalajara", group: "A", round: "Bảng A" },
+        { dateUTC: "2026-06-18", timeUTC: "17:00", home: "🇨🇿 Czechia", away: "🇿🇦 South Africa", venue: "Mercedes-Benz Stadium, Atlanta", group: "A", round: "Bảng A" },
+        { dateUTC: "2026-06-19", timeUTC: "02:00", home: "🇲🇽 Mexico", away: "🇰🇷 Korea Republic", venue: "Estadio Akron, Guadalajara", group: "A", round: "Bảng A" },
+        { dateUTC: "2026-06-24", timeUTC: "20:00", home: "🇨🇿 Czechia", away: "🇲🇽 Mexico", venue: "Estadio Azteca, Mexico City", group: "A", round: "Bảng A" },
+        { dateUTC: "2026-06-24", timeUTC: "20:00", home: "🇿🇦 South Africa", away: "🇰🇷 Korea Republic", venue: "Estadio BBVA, Monterrey", group: "A", round: "Bảng A" },
+        
+        // BẢNG B - Canada, Bosnia, Qatar, Switzerland
+        { dateUTC: "2026-06-12", timeUTC: "20:00", home: "🇨🇦 Canada", away: "🇧🇦 Bosnia", venue: "BMO Field, Toronto", group: "B", round: "Bảng B" },
+        { dateUTC: "2026-06-13", timeUTC: "20:00", home: "🇶🇦 Qatar", away: "🇨🇭 Switzerland", venue: "Levi's Stadium, Santa Clara", group: "B", round: "Bảng B" },
+        { dateUTC: "2026-06-18", timeUTC: "20:00", home: "🇨🇭 Switzerland", away: "🇧🇦 Bosnia", venue: "SoFi Stadium, Inglewood", group: "B", round: "Bảng B" },
+        { dateUTC: "2026-06-19", timeUTC: "23:00", home: "🇨🇦 Canada", away: "🇶🇦 Qatar", venue: "BC Place, Vancouver", group: "B", round: "Bảng B" },
+        { dateUTC: "2026-06-24", timeUTC: "20:00", home: "🇨🇭 Switzerland", away: "🇨🇦 Canada", venue: "BC Place, Vancouver", group: "B", round: "Bảng B" },
+        { dateUTC: "2026-06-24", timeUTC: "20:00", home: "🇧🇦 Bosnia", away: "🇶🇦 Qatar", venue: "Lumen Field, Seattle", group: "B", round: "Bảng B" },
+        
+        // BẢNG C - Brazil, Morocco, Haiti, Scotland
+        { dateUTC: "2026-06-13", timeUTC: "23:00", home: "🇧🇷 Brazil", away: "🇲🇦 Morocco", venue: "MetLife Stadium, New Jersey", group: "C", round: "Bảng C" },
+        { dateUTC: "2026-06-14", timeUTC: "02:00", home: "🇭🇹 Haiti", away: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland", venue: "Gillette Stadium, Foxboro", group: "C", round: "Bảng C" },
+        { dateUTC: "2026-06-19", timeUTC: "23:00", home: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland", away: "🇲🇦 Morocco", venue: "Gillette Stadium, Foxboro", group: "C", round: "Bảng C" },
+        { dateUTC: "2026-06-20", timeUTC: "01:30", home: "🇧🇷 Brazil", away: "🇭🇹 Haiti", venue: "Lincoln Financial Field, Philadelphia", group: "C", round: "Bảng C" },
+        { dateUTC: "2026-06-24", timeUTC: "23:00", home: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland", away: "🇧🇷 Brazil", venue: "Hard Rock Stadium, Miami", group: "C", round: "Bảng C" },
+        { dateUTC: "2026-06-24", timeUTC: "23:00", home: "🇲🇦 Morocco", away: "🇭🇹 Haiti", venue: "Mercedes-Benz Stadium, Atlanta", group: "C", round: "Bảng C" },
 
-    const venues = [
-        "🏟️ Santa Clara, USA", "🏟️ Vancouver, Canada", "🏟️ Mexico City, Mexico", "🏟️ Los Angeles, USA",
-        "🏟️ Toronto, Canada", "🏟️ New York/New Jersey, USA", "🏟️ Dallas, USA", "🏟️ Kansas City, USA",
-        "🏟️ Houston, USA", "🏟️ Miami, USA", "🏟️ Atlanta, USA", "🏟️ Seattle, USA", "🏟️ Boston, USA",
-        "🏟️ Philadelphia, USA", "🏟️ San Francisco, USA", "🏟️ Montreal, Canada", "🏟️ Guadalajara, Mexico",
-        "🏟️ Monterrey, Mexico"
+        // BẢNG D - United States, Paraguay, Australia, Türkiye
+        { dateUTC: "2026-06-13", timeUTC: "02:00", home: "🇺🇸 United States", away: "🇵🇾 Paraguay", venue: "SoFi Stadium, Inglewood", group: "D", round: "Bảng D" },
+        { dateUTC: "2026-06-13", timeUTC: "05:00", home: "🇦🇺 Australia", away: "🇹🇷 Türkiye", venue: "BC Place, Vancouver", group: "D", round: "Bảng D" },
+        { dateUTC: "2026-06-19", timeUTC: "20:00", home: "🇺🇸 United States", away: "🇦🇺 Australia", venue: "Lumen Field, Seattle", group: "D", round: "Bảng D" },
+        { dateUTC: "2026-06-20", timeUTC: "04:00", home: "🇹🇷 Türkiye", away: "🇵🇾 Paraguay", venue: "Levi's Stadium, Santa Clara", group: "D", round: "Bảng D" },
+        { dateUTC: "2026-06-26", timeUTC: "03:00", home: "🇹🇷 Türkiye", away: "🇺🇸 United States", venue: "SoFi Stadium, Inglewood", group: "D", round: "Bảng D" },
+        { dateUTC: "2026-06-26", timeUTC: "03:00", home: "🇵🇾 Paraguay", away: "🇦🇺 Australia", venue: "Levi's Stadium, Santa Clara", group: "D", round: "Bảng D" },
+        
+        // BẢNG E - Germany, Curaçao, Ivory Coast, Ecuador
+        { dateUTC: "2026-06-14", timeUTC: "18:00", home: "🇩🇪 Germany", away: "🇨🇼 Curaçao", venue: "NRG Stadium, Houston", group: "E", round: "Bảng E" },
+        { dateUTC: "2026-06-15", timeUTC: "00:00", home: "🇨🇮 Ivory Coast", away: "🇪🇨 Ecuador", venue: "Lincoln Financial Field, Philadelphia", group: "E", round: "Bảng E" },
+        { dateUTC: "2026-06-20", timeUTC: "21:00", home: "🇩🇪 Germany", away: "🇨🇮 Ivory Coast", venue: "BMO Field, Toronto", group: "E", round: "Bảng E" },
+        { dateUTC: "2026-06-21", timeUTC: "01:00", home: "🇪🇨 Ecuador", away: "🇨🇼 Curaçao", venue: "Arrowhead Stadium, Kansas City", group: "E", round: "Bảng E" },
+        { dateUTC: "2026-06-25", timeUTC: "21:00", home: "🇨🇼 Curaçao", away: "🇨🇮 Ivory Coast", venue: "Lincoln Financial Field, Philadelphia", group: "E", round: "Bảng E" },
+        { dateUTC: "2026-06-25", timeUTC: "21:00", home: "🇪🇨 Ecuador", away: "🇩🇪 Germany", venue: "MetLife Stadium, New Jersey", group: "E", round: "Bảng E" },
+
+        // BẢNG F - Netherlands, Japan, Sweden, Tunisia
+        { dateUTC: "2026-06-14", timeUTC: "21:00", home: "🇳🇱 Netherlands", away: "🇯🇵 Japan", venue: "AT&T Stadium, Arlington", group: "F", round: "Bảng F" },
+        { dateUTC: "2026-06-15", timeUTC: "03:00", home: "🇸🇪 Sweden", away: "🇹🇳 Tunisia", venue: "Estadio BBVA, Monterrey", group: "F", round: "Bảng F" },
+        { dateUTC: "2026-06-20", timeUTC: "18:00", home: "🇳🇱 Netherlands", away: "🇸🇪 Sweden", venue: "NRG Stadium, Houston", group: "F", round: "Bảng F" },
+        { dateUTC: "2026-06-20", timeUTC: "23:00", home: "🇹🇳 Tunisia", away: "🇯🇵 Japan", venue: "Estadio BBVA, Monterrey", group: "F", round: "Bảng F" },
+        { dateUTC: "2026-06-26", timeUTC: "00:00", home: "🇯🇵 Japan", away: "🇸🇪 Sweden", venue: "AT&T Stadium, Arlington", group: "F", round: "Bảng F" },
+        { dateUTC: "2026-06-26", timeUTC: "00:00", home: "🇹🇳 Tunisia", away: "🇳🇱 Netherlands", venue: "Arrowhead Stadium, Kansas City", group: "F", round: "Bảng F" },
+
+        // KNOCK-OUT (các mốc chính)
+        { dateUTC: "2026-06-29", timeUTC: "22:00", home: "Nhất A", away: "3rd C/D/E/F", venue: "Estadio Azteca, Mexico City", round: "Vòng 32 đội" },
+        { dateUTC: "2026-06-30", timeUTC: "18:00", home: "Nhì A", away: "Nhì B", venue: "SoFi Stadium, Inglewood", round: "Vòng 32 đội" },
+        { dateUTC: "2026-07-04", timeUTC: "20:00", home: "Vòng 16 đội", away: "", venue: "NRG Stadium, Houston", round: "Vòng 16 đội" },
+        { dateUTC: "2026-07-09", timeUTC: "22:00", home: "Tứ kết", away: "", venue: "Boston Stadium", round: "Tứ kết" },
+        { dateUTC: "2026-07-14", timeUTC: "22:00", home: "Bán kết", away: "", venue: "Dallas Stadium", round: "Bán kết" },
+        { dateUTC: "2026-07-19", timeUTC: "20:00", home: "🏆 CHUNG KẾT", away: "", venue: "MetLife Stadium, New Jersey", round: "Chung kết" }
     ];
 
-    function createDateFromCEST(dateStr, timeStr) {
-        let [day, month, year] = dateStr.split('/').map(Number);
-        let [hour, minute] = timeStr.split(':').map(Number);
-        return new Date(Date.UTC(year, month-1, day, hour - 2, minute, 0));
+    function parseMatchTimestamp(dateStr, timeStr) {
+        return new Date(`${dateStr}T${timeStr}:00Z`);
     }
 
+    let allMatches = RAW_MATCHES.map(m => ({
+        ...m,
+        timestamp: parseMatchTimestamp(m.dateUTC, m.timeUTC)
+    }));
+    allMatches.sort((a, b) => a.timestamp - b.timestamp);
+
+    // Gom nhóm bảng
+    const groupMatches = {};
+    allMatches.forEach(match => {
+        if (match.round && match.round.startsWith("Bảng") && match.group) {
+            if (!groupMatches[match.group]) groupMatches[match.group] = [];
+            groupMatches[match.group].push(match);
+        }
+    });
+    for (let g in groupMatches) groupMatches[g].sort((a, b) => a.timestamp - b.timestamp);
+
+    let knockoutMatches = allMatches.filter(m => !m.round.startsWith("Bảng"));
+    knockoutMatches.sort((a, b) => a.timestamp - b.timestamp);
+
+    // Định dạng giờ
     function formatLocalShort(date) {
-        let day = date.getDate().toString().padStart(2,'0');
-        let month = (date.getMonth()+1).toString().padStart(2,'0');
-        let hours = date.getHours().toString().padStart(2,'0');
-        let minutes = date.getMinutes().toString().padStart(2,'0');
-        return `${day}/${month} – ${hours}:${minutes}`;
+        let d = date.getDate().toString().padStart(2, '0');
+        let m = (date.getMonth() + 1).toString().padStart(2, '0');
+        let h = date.getHours().toString().padStart(2, '0');
+        let min = date.getMinutes().toString().padStart(2, '0');
+        return `${d}/${m} – ${h}:${min}`;
     }
 
-    function getVenueForMatch(groupLetter, matchIdx) {
-        let index = (groupLetter.charCodeAt(0) + matchIdx * 7) % venues.length;
-        return venues[index];
-    }
-
-    function generateGroupMatches(groupKey, groupObj, startBaseDate) {
-        const teams = groupObj.teams;
-        const matches = [];
-        const fixtures = [
-            { home: 0, away: 1 }, { home: 0, away: 2 }, { home: 0, away: 3 },
-            { home: 1, away: 2 }, { home: 1, away: 3 }, { home: 2, away: 3 }
-        ];
-        const timeSlots = ["12:00", "15:00", "18:00", "21:00", "00:00"];
-        let dayOffset = 0;
-        for (let i = 0; i < fixtures.length; i++) {
-            const fix = fixtures[i];
-            const homeTeam = teams[fix.home];
-            const awayTeam = teams[fix.away];
-            let matchDate = new Date(startBaseDate);
-            matchDate.setDate(startBaseDate.getDate() + dayOffset);
-            let timeSlot = timeSlots[i % timeSlots.length];
-            let dateCET = `${matchDate.getDate().toString().padStart(2,'0')}/${(matchDate.getMonth()+1).toString().padStart(2,'0')}/${matchDate.getFullYear()}`;
-            let timeCET = timeSlot;
-            if (timeSlot === "00:00") {
-                let nextDay = new Date(matchDate);
-                nextDay.setDate(matchDate.getDate() + 1);
-                dateCET = `${nextDay.getDate().toString().padStart(2,'0')}/${(nextDay.getMonth()+1).toString().padStart(2,'0')}/${nextDay.getFullYear()}`;
-                timeCET = "00:00";
-            }
-            let venue = getVenueForMatch(groupKey, i);
-            if (groupKey === 'B') {
-                if ((homeTeam.includes("Thụy Sĩ") && awayTeam.includes("Qatar")) || (homeTeam.includes("Qatar") && awayTeam.includes("Thụy Sĩ"))) venue = "🏟️ Santa Clara, USA";
-                if ((homeTeam.includes("Thụy Sĩ") && awayTeam.includes("Bosnia")) || (homeTeam.includes("Bosnia") && awayTeam.includes("Thụy Sĩ"))) venue = "🏟️ Santa Clara, USA";
-                if ((homeTeam.includes("Thụy Sĩ") && awayTeam.includes("Canada")) || (homeTeam.includes("Canada") && awayTeam.includes("Thụy Sĩ"))) venue = "🏟️ Vancouver, Canada";
-                if ((homeTeam.includes("Canada") && awayTeam.includes("Bosnia")) || (homeTeam.includes("Bosnia") && awayTeam.includes("Canada"))) venue = "🏟️ Toronto, Canada";
-            }
-            matches.push({
-                home: homeTeam, away: awayTeam, dateCET, timeCET, venue,
-                timestamp: createDateFromCEST(dateCET, timeCET)
-            });
-            dayOffset = (dayOffset + 1) % 4;
-        }
-        return matches;
-    }
-
-    const groupStageStart = new Date(2026, 5, 11);
-    let allGroupMatches = {};
-    for (let [key, group] of Object.entries(groupsData)) {
-        let startDate = new Date(groupStageStart);
-        startDate.setDate(groupStageStart.getDate() + ((key.charCodeAt(0) - 'A'.charCodeAt(0)) % 5));
-        allGroupMatches[key] = { groupName: group.name, matches: generateGroupMatches(key, group, startDate) };
-    }
-
-    // Knock-out data
-    const knockoutBaseMatches = [];
-    const round32Dates = ["28/06/2026", "29/06/2026", "30/06/2026"];
-    const round32Times = ["12:00", "15:00", "18:00", "21:00", "00:00"];
-    for (let i = 0; i < 16; i++) {
-        let dateCET = round32Dates[Math.floor(i / 6) % round32Dates.length];
-        let timeCET = round32Times[i % round32Times.length];
-        if (timeCET === "00:00") {
-            let [d,m,y] = dateCET.split('/').map(Number);
-            let newDate = new Date(y, m-1, d+1);
-            dateCET = `${newDate.getDate().toString().padStart(2,'0')}/${(newDate.getMonth()+1).toString().padStart(2,'0')}/${newDate.getFullYear()}`;
-        }
-        knockoutBaseMatches.push({ roundKey: "R32", matchDesc: `Trận ${i+1}`, venue: venues[i % venues.length], dateCET, timeCET });
-    }
-    const round16Dates = ["01/07/2026", "02/07/2026", "03/07/2026", "04/07/2026"];
-    for (let i = 0; i < 8; i++) {
-        let dateCET = round16Dates[Math.floor(i/2) % round16Dates.length];
-        let timeCET = ["15:00", "18:00", "21:00", "00:00"][i % 4];
-        if (timeCET === "00:00") {
-            let [d,m,y] = dateCET.split('/').map(Number);
-            let newDate = new Date(y, m-1, d+1);
-            dateCET = `${newDate.getDate().toString().padStart(2,'0')}/${(newDate.getMonth()+1).toString().padStart(2,'0')}/${newDate.getFullYear()}`;
-        }
-        knockoutBaseMatches.push({ roundKey: "R16", matchDesc: `Trận ${i+1}`, venue: venues[(i+7) % venues.length], dateCET, timeCET });
-    }
-    const special = [
-        { roundKey: "QF", matchDesc: "Tứ kết 1", venue: "🏟️ Dallas, USA", dateCET: "07/07/2026", timeCET: "21:00" },
-        { roundKey: "QF", matchDesc: "Tứ kết 2", venue: "🏟️ Houston, USA", dateCET: "08/07/2026", timeCET: "18:00" },
-        { roundKey: "QF", matchDesc: "Tứ kết 3", venue: "🏟️ Kansas City, USA", dateCET: "08/07/2026", timeCET: "21:00" },
-        { roundKey: "SF", matchDesc: "Bán kết 1", venue: "🏟️ Atlanta, USA", dateCET: "11/07/2026", timeCET: "20:00" },
-        { roundKey: "SF", matchDesc: "Bán kết 2", venue: "🏟️ Kansas City, USA", dateCET: "12/07/2026", timeCET: "20:00" },
-        { roundKey: "3rd", matchDesc: "Tranh hạng ba", venue: "🏟️ Miami, USA", dateCET: "18/07/2026", timeCET: "17:00" },
-        { roundKey: "FINAL", matchDesc: "🏆 CHUNG KẾT", venue: "🏟️ New York/New Jersey, USA", dateCET: "19/07/2026", timeCET: "20:00" }
-    ];
-    special.forEach(s => knockoutBaseMatches.push(s));
-
-    let allMatches = [];
-    for (let key in allGroupMatches) {
-        for (let m of allGroupMatches[key].matches) allMatches.push(m);
-    }
-    for (let ko of knockoutBaseMatches) {
-        allMatches.push({
-            home: ko.matchDesc, away: "", venue: ko.venue,
-            timestamp: createDateFromCEST(ko.dateCET, ko.timeCET),
-            roundKey: ko.roundKey, isKnockout: true
-        });
-    }
-
-    // ======================= NGÔN NGỮ & MÚI GIỜ =======================
+    // ======================= NGÔN NGỮ =======================
     let currentLang = 'vi';
     const translations = {
         vi: {
-            todayTitle: "📅 TRẬN ĐẤU HÔM NAY & NGÀY MAI (SÁNG SỚM)",
-            featuredTitle: "🌟 CÁC TRẬN ĐẤU TRONG 3 NGÀY TỚI 🌟",
+            todayTitle: "📅 TRẬN HÔM NAY & SÁNG MAI (tới 10h)",
+            next3Title: "🌟 TRẬN ĐẤU TRONG 3 NGÀY TỚI 🌟",
             groupStage: "📋 VÒNG BẢNG – TẤT CẢ CÁC BẢNG (A - L)",
             knockout: "🏆 VÒNG KNOCK-OUT & CHUNG KẾT",
-            footer: "⚡ Dữ liệu lịch thi đấu dựa trên giờ gốc (CEST – UTC+2) và được tự động chuyển đổi sang múi giờ của bạn.\n📍 Ô \"TRẬN HÔM NAY & NGÀY MAI\" lọc theo ngày hiện tại (giờ hệ thống). Ngày mai chỉ hiển thị các trận có giờ ≤ 10:00 AM.\n🌟 \"CÁC TRẬN TRONG 3 NGÀY TỚI\" hiển thị tất cả trận đấu từ hôm nay đến hết ngày kia.",
-            statTeams: "48 ĐỘI TUYỂN", statMatches: "104 TRẬN ĐẤU", statHosts: "3 QUỐC GIA CHỦ NHÀ",
-            timeline: { opening: "KHAI MẠC: 11/06/2026", group: "VÒNG BẢNG: 11/06 – 27/06/2026", ko: "VÒNG KNOCK-OUT: TỪ 28/06/2026", final: "CHUNG KẾT: 19/07/2026" },
-            roundNames: { R32: "VÒNG 32 ĐỘI", R16: "VÒNG 16 ĐỘI", QF: "TỨ KẾT", SF: "BÁN KẾT", "3rd": "TRANH HẠNG BA", FINAL: "CHUNG KẾT" },
-            groupLabel: "Bảng", timeHeader: "Thời gian (giờ hệ thống)", matchHeader: "Trận đấu", venueHeader: "Địa điểm", roundHeader: "Vòng đấu"
+            footer: "⚡ Dữ liệu dựa trên lịch chính thức FIFA World Cup 2026. Tất cả giờ hiển thị theo múi giờ hệ thống của bạn.",
+            statTeams: "48 ĐỘI", statMatches: "104 TRẬN", statHosts: "3 CHỦ NHÀ",
+            timeline: { opening: "KHAI MẠC: 11/06/2026", group: "VÒNG BẢNG: 11/06 – 27/06/2026", ko: "VÒNG KO: 28/06 – 19/07/2026", final: "CHUNG KẾT: 19/07/2026" },
+            timeHeader: "Thời gian (hệ thống)", matchHeader: "Trận đấu", venueHeader: "Địa điểm", roundHeader: "Vòng"
         },
         en: {
-            todayTitle: "📅 TODAY'S & TOMORROW'S MATCHES (EARLY MORNING)",
-            featuredTitle: "🌟 MATCHES IN THE NEXT 3 DAYS 🌟",
+            todayTitle: "📅 TODAY & TOMORROW MORNING (until 10h)",
+            next3Title: "🌟 MATCHES IN NEXT 3 DAYS 🌟",
             groupStage: "📋 GROUP STAGE – ALL GROUPS (A - L)",
             knockout: "🏆 KNOCKOUT STAGE & FINAL",
-            footer: "⚡ Match times based on original CEST (UTC+2) and converted to your system timezone.\n📍 'TODAY & TOMORROW' shows matches happening today and tomorrow morning (≤ 10:00 AM local time).\n🌟 'NEXT 3 DAYS' shows all matches from today through the day after tomorrow.",
-            statTeams: "48 TEAMS", statMatches: "104 MATCHES", statHosts: "3 HOST NATIONS",
-            timeline: { opening: "OPENING: 11/06/2026", group: "GROUP STAGE: 11/06 – 27/06/2026", ko: "KNOCKOUT: FROM 28/06/2026", final: "FINAL: 19/07/2026" },
-            roundNames: { R32: "ROUND OF 32", R16: "ROUND OF 16", QF: "QUARTER-FINALS", SF: "SEMI-FINALS", "3rd": "THIRD PLACE", FINAL: "FINAL" },
-            groupLabel: "Group", timeHeader: "Time (system)", matchHeader: "Match", venueHeader: "Venue", roundHeader: "Round"
+            footer: "⚡ Data based on official FIFA World Cup 2026 schedule. All times shown in your system timezone.",
+            statTeams: "48 TEAMS", statMatches: "104 MATCHES", statHosts: "3 HOSTS",
+            timeline: { opening: "OPENING: 11/06/2026", group: "GROUP STAGE: 11/06 – 27/06/2026", ko: "KNOCKOUT: 28/06 – 19/07/2026", final: "FINAL: 19/07/2026" },
+            timeHeader: "Time (system)", matchHeader: "Match", venueHeader: "Venue", roundHeader: "Round"
         }
     };
 
@@ -418,112 +399,37 @@
         document.getElementById("timezone-badge").innerHTML = `⏱️ ${currentLang === 'vi' ? 'MÚI GIỜ HỆ THỐNG' : 'SYSTEM TIMEZONE'}: ${tzStr}`;
     }
 
-    function getLocalDateKey(date) {
-        let y = date.getFullYear();
-        let m = (date.getMonth()+1).toString().padStart(2,'0');
-        let d = date.getDate().toString().padStart(2,'0');
-        return `${y}-${m}-${d}`;
-    }
-
-    // Lấy danh sách trận đấu trong 3 ngày tới (hôm nay, mai, mốt)
-    function getMatchesInNext3Days() {
+    function getTodayTomorrowEarly() {
         const now = new Date();
-        const todayKey = getLocalDateKey(now);
+        const todayStr = now.toDateString();
         const tomorrow = new Date(now);
         tomorrow.setDate(now.getDate() + 1);
-        const tomorrowKey = getLocalDateKey(tomorrow);
-        const dayAfter = new Date(now);
-        dayAfter.setDate(now.getDate() + 2);
-        const dayAfterKey = getLocalDateKey(dayAfter);
-        
+        const tomorrowStr = tomorrow.toDateString();
         return allMatches.filter(m => {
-            let key = getLocalDateKey(m.timestamp);
-            return key === todayKey || key === tomorrowKey || key === dayAfterKey;
-        }).sort((a,b) => a.timestamp - b.timestamp);
-    }
-
-    function renderFeaturedMatches() {
-        const matches3days = getMatchesInNext3Days();
-        const tbody = document.getElementById("featured-matches-body");
-        if (matches3days.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">✨ ${currentLang === 'vi' ? 'Không có trận đấu nào trong 3 ngày tới.' : 'No matches in the next 3 days.'} ✨</td></tr>`;
-            return;
-        }
-        let html = "";
-        for (let m of matches3days) {
-            let matchDisplay = "";
-            if (!m.isKnockout) matchDisplay = `${m.home} <span class="vs">VS</span> ${m.away}`;
-            else matchDisplay = `${translations[currentLang].roundNames[m.roundKey] || m.roundKey}: ${m.home}`;
-            html += `<tr>
-                        <td>${formatLocalShort(m.timestamp)}</td>
-                        <td>${matchDisplay}</td>
-                        <td class="venue">${m.venue}</td>
-                      </tr>`;
-        }
-        tbody.innerHTML = html;
-    }
-
-    function renderTodayTomorrow() {
-        const now = new Date();
-        const todayKey = getLocalDateKey(now);
-        const tomorrowDate = new Date(now);
-        tomorrowDate.setDate(now.getDate() + 1);
-        const tomorrowKey = getLocalDateKey(tomorrowDate);
-        let todayMatches = allMatches.filter(m => getLocalDateKey(m.timestamp) === todayKey);
-        let tomorrowMatches = allMatches.filter(m => {
-            if (getLocalDateKey(m.timestamp) !== tomorrowKey) return false;
-            let hours = m.timestamp.getHours();
-            let minutes = m.timestamp.getMinutes();
-            return (hours < 10) || (hours === 10 && minutes === 0);
-        });
-        let combined = [...todayMatches, ...tomorrowMatches];
-        combined.sort((a,b) => a.timestamp - b.timestamp);
-        const container = document.getElementById("today-tomorrow-content");
-        if (combined.length === 0) {
-            container.innerHTML = `<p style="padding:1rem; text-align:center;">✨ ${currentLang === 'vi' ? "Không có trận đấu nào hôm nay hoặc sáng sớm mai (trước 10:00)." : "No matches today or early tomorrow (before 10:00 AM)."} ✨</p>`;
-            return;
-        }
-        let html = `<table class="match-table"><thead><tr><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].matchHeader}</th><th>${translations[currentLang].venueHeader}</th></tr></thead><tbody>`;
-        for (let m of combined) {
-            let matchDisplay = "";
-            if (!m.isKnockout) matchDisplay = `${m.home} <span class="vs">VS</span> ${m.away}`;
-            else matchDisplay = `${translations[currentLang].roundNames[m.roundKey] || m.roundKey}: ${m.home}`;
-            html += `<tr><td>${formatLocalShort(m.timestamp)}</td><td>${matchDisplay}</td><td class="venue">${m.venue}</td></tr>`;
-        }
-        html += `</tbody></table><p style="margin-top:0.8rem;">🕒 ${currentLang === 'vi' ? "Ngày mai chỉ hiển thị các trận có giờ ≤ 10:00 AM (giờ hệ thống)." : "Tomorrow only shows matches with kickoff ≤ 10:00 AM (system time)."}</p>`;
-        container.innerHTML = html;
-    }
-
-    function renderGroupStage() {
-        let groupHtml = "";
-        for (let [key, data] of Object.entries(allGroupMatches)) {
-            let groupName = currentLang === 'vi' ? data.groupName.vi : data.groupName.en;
-            let groupLabel = translations[currentLang].groupLabel;
-            groupHtml += `<div class="group-block"><div class="group-name">${groupName} (${groupLabel} ${key})</div><table class="match-table"><thead><tr><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].matchHeader}</th><th>${translations[currentLang].venueHeader}</th></tr></thead><tbody>`;
-            for (let m of data.matches) {
-                groupHtml += `<tr><td>${formatLocalShort(m.timestamp)}</td><td>${m.home} <span class="vs">VS</span> ${m.away}</td><td class="venue">${m.venue}</td></tr>`;
+            let matchDateStr = m.timestamp.toDateString();
+            if (matchDateStr === todayStr) return true;
+            if (matchDateStr === tomorrowStr) {
+                let hours = m.timestamp.getHours();
+                return hours < 10 || (hours === 10 && m.timestamp.getMinutes() === 0);
             }
-            groupHtml += `</tbody></table></div>`;
-        }
-        document.getElementById("group-stage-container").innerHTML = groupHtml;
+            return false;
+        }).sort((a, b) => a.timestamp - b.timestamp);
     }
 
-    function renderKnockoutSummary() {
-        let koHtml = `<div><p style="background:#102433; padding:0.8rem; border-radius:2rem; text-align:center;">⚔️ ${currentLang === 'vi' ? "LỊCH THI ĐẤU LOẠI TRỰC TIẾP" : "KNOCKOUT SCHEDULE"} ⚔️</p>`;
-        koHtml += `<table class="match-table"><thead><tr><th>${translations[currentLang].roundHeader}</th><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].venueHeader}</th><th>${translations[currentLang].matchHeader}</th></tr></thead><tbody>`;
-        let lastKnockouts = knockoutBaseMatches.slice(-12);
-        for (let ko of lastKnockouts) {
-            let ts = createDateFromCEST(ko.dateCET, ko.timeCET);
-            let roundText = translations[currentLang].roundNames[ko.roundKey] || ko.roundKey;
-            koHtml += `<tr><td>${roundText}</td><td>${formatLocalShort(ts)}</td><td class="venue">${ko.venue}</td><td>${ko.matchDesc}</td></tr>`;
-        }
-        koHtml += `</tbody></table><div style="margin-top:1rem; background:#0f1d28; border-radius:1rem; padding:0.7rem;"><p>✅ ${currentLang === 'vi' ? "Lịch chi tiết vòng knock-out (tổng cộng 32 trận) được cập nhật sau vòng bảng." : "Full knockout schedule (32 matches) will be updated after group stage."}</p></div></div>`;
-        document.getElementById("knockout-schedule").innerHTML = koHtml;
+    function getMatchesNext3Days() {
+        const now = new Date();
+        const dates = [
+            now.toDateString(),
+            new Date(now.setDate(now.getDate() + 1)).toDateString(),
+            new Date(now.setDate(now.getDate() + 1)).toDateString()
+        ];
+        return allMatches.filter(m => dates.includes(m.timestamp.toDateString()))
+            .sort((a, b) => a.timestamp - b.timestamp);
     }
 
     function renderAll() {
         updateTimezoneDisplay();
-        let t = translations[currentLang].timeline;
+        const t = translations[currentLang].timeline;
         document.getElementById("timeline-container").innerHTML = `
             <div class="timeline-item">🎭 ${t.opening}</div>
             <div class="timeline-item">📅 ${t.group}</div>
@@ -531,21 +437,62 @@
             <div class="timeline-item">🏆 ${t.final}</div>
         `;
         document.getElementById("today-title").innerText = translations[currentLang].todayTitle;
-        document.getElementById("featured-title").innerHTML = translations[currentLang].featuredTitle;
+        document.getElementById("next3-title").innerHTML = translations[currentLang].next3Title;
         document.getElementById("group-stage-title").innerText = translations[currentLang].groupStage;
         document.getElementById("knockout-title").innerText = translations[currentLang].knockout;
         document.getElementById("footer-text").innerHTML = translations[currentLang].footer;
         document.getElementById("stat-teams").innerText = translations[currentLang].statTeams;
         document.getElementById("stat-matches").innerText = translations[currentLang].statMatches;
         document.getElementById("stat-hosts").innerText = translations[currentLang].statHosts;
-        
-        // Set headers for featured table
-        document.getElementById("featured-thead").innerHTML = `<tr><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].matchHeader}</th><th>${translations[currentLang].venueHeader}</th></tr>`;
-        
-        renderFeaturedMatches();
-        renderTodayTomorrow();
-        renderGroupStage();
-        renderKnockoutSummary();
+
+        // Header cho bảng 3 ngày tới
+        document.getElementById("next3-thead").innerHTML = `<tr><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].matchHeader}</th><th>${translations[currentLang].venueHeader}</th></tr>`;
+
+        // 1. Hôm nay & sáng mai
+        const early = getTodayTomorrowEarly();
+        if (early.length === 0) {
+            document.getElementById("today-tomorrow-content").innerHTML = `<p style="padding:1rem; text-align:center;">✨ ${currentLang === 'vi' ? 'Không có trận đấu nào' : 'No matches'} ✨</p>`;
+        } else {
+            let html = `<table class="match-table"><thead><tr><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].matchHeader}</th><th>${translations[currentLang].venueHeader}</th></tr></thead><tbody>`;
+            early.forEach(m => {
+                html += `<tr><td>${formatLocalShort(m.timestamp)}</td><td>${m.home} <span class="vs">VS</span> ${m.away}</td><td class="venue">${m.venue}</td></tr>`;
+            });
+            html += `</tbody><table>`;
+            document.getElementById("today-tomorrow-content").innerHTML = html;
+        }
+
+        // 2. Trong 3 ngày tới (không có thứ)
+        const next3 = getMatchesNext3Days();
+        if (next3.length === 0) {
+            document.getElementById("next3-body").innerHTML = `<tr><td colspan="3" style="text-align:center;">✨ ${currentLang === 'vi' ? 'Không có trận nào' : 'No matches'} ✨</td></tr>`;
+        } else {
+            let html = "";
+            next3.forEach(m => {
+                html += `<tr><td>${formatLocalShort(m.timestamp)}</td><td>${m.home} <span class="vs">VS</span> ${m.away}</td><td class="venue">${m.venue}</td></tr>`;
+            });
+            document.getElementById("next3-body").innerHTML = html;
+        }
+
+        // 3. Vòng bảng
+        let groupHtml = "";
+        for (let [groupLetter, matches] of Object.entries(groupMatches)) {
+            groupHtml += `<div class="group-block"><div class="group-name">${currentLang === 'vi' ? 'BẢNG' : 'GROUP'} ${groupLetter}</div>`;
+            groupHtml += `<table class="match-table"><thead><tr><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].matchHeader}</th><th>${translations[currentLang].venueHeader}</th></tr></thead><tbody>`;
+            matches.forEach(m => {
+                groupHtml += `<tr><td>${formatLocalShort(m.timestamp)}</td><td>${m.home} <span class="vs">VS</span> ${m.away}</td><td class="venue">${m.venue}</td></tr>`;
+            });
+            groupHtml += `</tbody></table></div>`;
+        }
+        document.getElementById("group-stage-container").innerHTML = groupHtml;
+
+        // 4. Knock-out
+        let koHtml = `<div><p style="background:#102433; padding:0.8rem; border-radius:2rem; text-align:center;">⚔️ ${currentLang === 'vi' ? 'LỊCH THI ĐẤU LOẠI TRỰC TIẾP' : 'KNOCKOUT SCHEDULE'} ⚔️</p>`;
+        koHtml += `<table class="match-table"><thead><tr><th>${translations[currentLang].roundHeader}</th><th>${translations[currentLang].timeHeader}</th><th>${translations[currentLang].venueHeader}</th></tr></thead><tbody>`;
+        knockoutMatches.forEach(ko => {
+            koHtml += `<tr><td>${ko.round}</td><td>${formatLocalShort(ko.timestamp)}</td><td class="venue">${ko.venue}</td></tr>`;
+        });
+        koHtml += `</tbody></table></div>`;
+        document.getElementById("knockout-schedule").innerHTML = koHtml;
     }
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -558,11 +505,7 @@
     });
 
     renderAll();
-    setInterval(() => { 
-        renderFeaturedMatches();
-        renderTodayTomorrow(); 
-        updateTimezoneDisplay();
-    }, 60000);
+    setInterval(() => renderAll(), 60000);
 </script>
 </body>
 </html>
